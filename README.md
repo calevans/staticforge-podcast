@@ -7,7 +7,7 @@ This package is a StaticForge feature. It doesn't change how you write episodes 
 ## Requirements
 
 * A StaticForge site (`eicc/staticforge` ^3.0 or later).
-* `site.name` set in `siteconfig.yaml` and `SITE_BASE_URL` set in `.env`. Run `php vendor/bin/staticforge audit:config` to check for these and other missing settings.
+* `site.name` set in `siteconfig.yaml` and `SITE_BASE_URL` set in `.env`. Run `php vendor/bin/staticforge.php audit:config` to check for these and other missing settings.
 * Audio or video files for your episodes.
 
 ## Install
@@ -21,7 +21,7 @@ That's it for registration — `composer.json`'s `extra.staticforge.feature` key
 Next, ask core to install the example config and badge template:
 
 ```bash
-php vendor/bin/staticforge feature:setup calevans/staticforge-podcast
+php vendor/bin/staticforge.php feature:setup calevans/staticforge-podcast
 ```
 
 This copies two files:
@@ -169,7 +169,7 @@ Use `video_file` instead of `audio_file`. The feature exposes `{{ video_url }}` 
 Check what StaticForge sees in a specific episode's media file, without changing anything:
 
 ```bash
-php vendor/bin/staticforge media:inspect content/episodes/001-hello-world.md
+php vendor/bin/staticforge.php media:inspect content/episodes/001-hello-world.md
 ```
 
 This reads the file's frontmatter, locates `audio_file`/`video_file` (downloading it first if it's remote), and prints its size, MIME type, and duration. It's read-only by default.
@@ -177,7 +177,7 @@ This reads the file's frontmatter, locates `audio_file`/`video_file` (downloadin
 Pass `--write` to persist those values into the file's frontmatter as `audio_size`, `audio_type`, and `itunes_duration`:
 
 ```bash
-php vendor/bin/staticforge media:inspect content/episodes/001-hello-world.md --write
+php vendor/bin/staticforge.php media:inspect content/episodes/001-hello-world.md --write
 ```
 
 `--write` edits only those three lines in place — it preserves the rest of your frontmatter's formatting and comments, and does not create a backup file.
